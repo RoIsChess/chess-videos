@@ -7,6 +7,8 @@ HASTINGS = ("e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O
             "Bxd5 Bxd5 Nxd5 Qxd5 Bxe7 Nxe7 Re1 f6 Qe2 Qd7 Rac1 c6 d5 cxd5 Nd4 Kf7 Ne6 Rhc8 "
             "Qg4 g6 Ng5+ Ke8")
 
+RETI = "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4"
+
 EPISODES = [
     {
         "id": "puzzle_opera",
@@ -84,6 +86,33 @@ EPISODES = [
             {"head": "IT'S THE CHESS\nYOU PLAY TODAY",
              "sub": "The Valencian poem Scachs d'amor records it. Follow for more chess history.",
              "hold": 4.0},
+        ],
+    },
+    {
+        "id": "puzzle_reti",
+        "tag": "DAILY CHESS PUZZLE",
+        "mate_in": 3,
+        "setup": RETI,
+        "steps": [
+            {"head": "WHITE TO MOVE\nMATE IN 3", "accent": True,
+             "sub": "Richard Réti played it in Vienna in 1910. Can you see it?", "hold": 3.0},
+            {"head": "PAUSE AND\nFIND IT", "sub": "Clue: White's bishop on d2 is hiding a rook.",
+             "countdown": True, "hold": 7},
+            {"move": "Qd8+", "head": "QUEEN\nSACRIFICE!", "sub": "Qd8+ and Black has only one legal reply.",
+             "hold": 2.4},
+            {"move": "Kxd8", "head": "THE KING IS\nDRAGGED OUT", "sub": "Now watch what the bishop can do.",
+             "arrows": [("d2", "g5")], "hold": 1.8},
+            {"move": "Bg5+", "head": "DOUBLE\nCHECK!", "sub": "Bishop and rook attack at once, so the king must move.",
+             "arrows": [("g5", "d8"), ("d1", "d8")], "hold": 3.2},
+            {"head": "TWO SQUARES\nLEFT", "sub": "c7 or e8. Both of them lose.",
+             "dots": ["c7", "e8"], "hold": 2.2},
+            {"move": "Kc7", "hold": 0.5},
+            {"move": "Bd8#", "head": "CHECKMATE", "sub": "Had the king gone to e8, Rd8 would be mate.",
+             "arrows": [("d1", "d8")], "hold": 3.0},
+            {"head": "RÉTI vs\nTARTAKOWER", "sound": "chime",
+             "sub": "Some early reports say Tartakower resigned before the mate was played.",
+             "hold": 4.0},
+            {"head": "DID YOU\nSEE IT?", "sub": "Follow for a new chess challenge every day.", "hold": 2.0},
         ],
     },
 ]
