@@ -201,6 +201,8 @@ def faded(layer, amount):
 
 # ---------------------------------------------------------------- timeline
 def starting_board(ep):
+    if "start_fen" in ep:  # a real position given as a full FEN
+        return chess.Board(ep["start_fen"]), tuple(chess.parse_square(s) for s in ep.get("last", ()))
     if "fen" in ep:
         board = chess.Board(None)
         board.set_board_fen(ep["fen"])
@@ -229,6 +231,7 @@ def timings(ep):
 def frames(ep, events, stills=False):
     """Yield RGB frame bytes (or (index, image) for stills) and record sound events."""
     board, last = starting_board(ep)
+    legal = "setup" in ep or "start_fen" in ep
     state = {"last": last}
     head = sub = None
     text = None
@@ -246,13 +249,13 @@ def frames(ep, events, stills=False):
 
         anim = None
         if "move" in step:
-            if "setup" in ep:
+            if legal:
                 move = board.parse_san(step["move"])          # legal moves only
             else:
                 move = chess.Move.from_uci(step["move"])      # diagram demo
             capture = move.to_square if board.piece_at(move.to_square) else None
             rook = None
-            if "setup" in ep and board.is_castling(move):
+            if legal and board.is_castling(move):
                 r = chess.square_rank(move.from_square)
                 kingside = chess.square_file(move.to_square) == 6
                 rook = (chess.square(7 if kingside else 0, r), chess.square(5 if kingside else 3, r))
@@ -270,14 +273,14 @@ def frames(ep, events, stills=False):
                     n += 1
                 changed = False
             move = anim[0]
-            if "setup" in ep:
+            if legal:
                 board.push(move)
             else:  # diagram demo: keep the piece's colour
                 board.set_piece_at(move.to_square, board.remove_piece_at(move.from_square))
             events.append((n / FPS, "capture" if anim[1] is not None else "move"))
-            state["last"] = (move.from_square, move.to_square) if "setup" in ep else ()
-            state["check"] = board.king(board.turn) if ("setup" in ep and board.is_check()) else None
-            if "setup" in ep and board.is_checkmate():
+            state["last"] = (move.from_square, move.to_square) if legal else ()
+            state["check"] = board.king(board.turn) if (legal and board.is_check()) else None
+            if legal and board.is_checkmate():
                 events.append((n / FPS + 0.05, "mate"))
 
         if step.get("sound"):

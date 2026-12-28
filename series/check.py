@@ -35,11 +35,15 @@ def _try(board, move, n):
 for ep in EPISODES:
     if sys.argv[1:] and ep["id"] not in sys.argv[1:]:
         continue
-    if "setup" not in ep:
+    if "setup" in ep:
+        board = chess.Board()
+        for san in ep["setup"].split():
+            board.push_san(san)
+    elif "start_fen" in ep:
+        board = chess.Board(ep["start_fen"])
+        assert board.is_valid(), f"{ep['id']}: impossible position"
+    else:
         continue
-    board = chess.Board()
-    for san in ep["setup"].split():
-        board.push_san(san)
     start = board.copy()
     moves = [s["move"] for s in ep["steps"] if "move" in s]
     for san in moves:
