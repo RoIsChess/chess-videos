@@ -2,3 +2,4 @@ chess
 cairosvg
 pillow
 numpy
+kokoro-onnx

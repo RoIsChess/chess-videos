@@ -120,7 +120,7 @@ def fit(text, make, size, width, max_lines):
         size -= 4
 
 
-def text_layer(tag, head, sub, accent):
+def text_layer(tag, head, sub, accent, source=None):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     tag_font = mont(34, "ExtraBold")
@@ -137,6 +137,9 @@ def text_layer(tag, head, sub, accent):
     step = int(size * 1.35)
     for i, line in enumerate(lines):
         d.text((W / 2, 1462 + i * step), line, font=font, fill=MUTED, anchor="mm")
+    if source:
+        small = mont(28, "Medium")
+        d.text((W / 2, 1462 + len(lines) * step + 14), source, font=small, fill=(146, 150, 172), anchor="mm")
     return layer
 
 
@@ -209,6 +212,20 @@ def starting_board(ep):
     return board, (last.from_square, last.to_square)
 
 
+def timings(ep):
+    """Seconds of hold for each step, stretched so every spoken line finishes before the next."""
+    import voice
+    steps = ep["steps"]
+    holds = [s.get("hold", 0.5) for s in steps]
+    starts = [i for i, s in enumerate(steps) if "say" in s]
+    for a, b in zip(starts, starts[1:] + [len(steps)]):
+        need = len(voice.speak(steps[a]["say"])) / voice.RATE + 0.35
+        have = sum(holds[i] + (MOVE_SECONDS if "move" in steps[i] else 0) for i in range(a, b))
+        if need > have:
+            holds[b - 1] += need - have
+    return holds
+
+
 def frames(ep, events, stills=False):
     """Yield RGB frame bytes (or (index, image) for stills) and record sound events."""
     board, last = starting_board(ep)
@@ -217,11 +234,15 @@ def frames(ep, events, stills=False):
     text = None
     accent = False
     n = 0
+    holds = None if stills else timings(ep)
     for index, step in enumerate(ep["steps"]):
         new_text = (step.get("head", head), step.get("sub", sub), step.get("accent", accent))
         changed = new_text != (head, sub, accent) and n > 0
         head, sub, accent = new_text
-        text = text_layer(ep["tag"], head, sub, accent)
+        source = ep.get("source") if index >= len(ep["steps"]) - 2 else None
+        text = text_layer(ep["tag"], head, sub, accent, source)
+        if "say" in step and not stills:
+            events.append((n / FPS + 0.08, ("voice", step["say"])))
 
         anim = None
         if "move" in step:
@@ -261,7 +282,7 @@ def frames(ep, events, stills=False):
 
         if step.get("sound"):
             events.append((n / FPS, step["sound"]))
-        hold = int(round(step.get("hold", 0.5) * FPS))
+        hold = int(round((step.get("hold", 0.5) if stills else holds[index]) * FPS))
         if stills:
             yield index, compose(board, state, text, bar=0.6 if step.get("countdown") else None)
             continue
@@ -295,6 +316,22 @@ def knock(level, rng):
     return level * (noise * np.exp(-t * 90) * 1.4 + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 45))
 
 
+def voice_track(events, seconds, path):
+    import voice
+    mix = np.zeros(int(voice.RATE * seconds))
+    for when, kind in events:
+        if isinstance(kind, tuple):
+            clip = voice.speak(kind[1])
+            start = int(when * voice.RATE)
+            end = min(mix.size, start + clip.size)
+            mix[start:end] += clip[: end - start]
+    with wave.open(path, "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(voice.RATE)
+        f.writeframes((np.clip(mix, -1, 1) * 32000).astype(np.int16).tobytes())
+
+
 def soundtrack(events, seconds, path):
     rng = np.random.default_rng(7)
     mix = np.zeros(int(RATE * seconds) + RATE)
@@ -307,9 +344,11 @@ def soundtrack(events, seconds, path):
         pad = sum(np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 1.004 * t) for f in chords[at % 4])
         start = int(at * span * RATE)
         end = min(mix.size, start + t.size)
-        mix[start:end] += (0.018 * env * pad)[: end - start]
+        mix[start:end] += (0.009 * env * pad)[: end - start]
         at += 1
     for when, kind in events:
+        if isinstance(kind, tuple):
+            continue
         if kind == "move":
             clip = knock(0.55, rng)
         elif kind == "capture":
@@ -352,13 +391,18 @@ def render(ep, outdir="out"):
     if proc.wait():
         raise SystemExit("ffmpeg failed")
     soundtrack(events, count / FPS, wav)
+    spoken = f"{outdir}/{ep['id']}.voice.wav"
+    voice_track(events, count / FPS, spoken)
     subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-c:v", "copy",
-         "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k",
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-i", spoken, "-filter_complex",
+         "[1:a]volume=0.6[fx];[2:a]aresample=44100[v];[fx][v]amix=inputs=2:normalize=0,"
+         "loudnorm=I=-15:TP=-1.5:LRA=11[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+         "-ar", "44100", "-c:a", "aac", "-b:a", "160k",
          "-movflags", "+faststart", "-shortest", final + ".tmp.mp4"], check=True)
     os.replace(final + ".tmp.mp4", final)
     os.remove(silent)
     os.remove(wav)
+    os.remove(spoken)
     print(f"{final}: {count / FPS:.1f}s")
 
 

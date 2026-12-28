@@ -1,6 +1,6 @@
 [
-  {"date": "2026-12-29", "id": "puzzle_opera", "theme": "puzzle", "file": "videos/2026-12-29-opera-game.mp4"},
-  {"date": "2026-12-30", "id": "champions_steinitz", "theme": "champion", "file": "videos/2026-12-30-steinitz.mp4"},
-  {"date": "2026-12-31", "id": "history_queen", "theme": "history", "file": "videos/2026-12-31-queen.mp4"},
-  {"date": "2027-01-01", "id": "puzzle_reti", "theme": "puzzle", "file": "videos/2027-01-01-reti-tartakower.mp4"}
+  {"date": "2026-12-29", "id": "puzzle_opera", "theme": "puzzle", "file": "videos/2026-12-29-opera-game-voice.mp4"},
+  {"date": "2026-12-30", "id": "champions_steinitz", "theme": "champion", "file": "videos/2026-12-30-steinitz-voice.mp4"},
+  {"date": "2026-12-31", "id": "history_queen", "theme": "history", "file": "videos/2026-12-31-queen-voice.mp4"},
+  {"date": "2027-01-01", "id": "puzzle_reti", "theme": "puzzle", "file": "videos/2027-01-01-reti-tartakower-voice.mp4"}
 ]
