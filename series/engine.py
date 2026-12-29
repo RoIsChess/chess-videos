@@ -16,7 +16,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-SQ, BX, BY = 112, 92, 500
+# Text and board stay clear of the app buttons and captions on TikTok, Reels and Shorts.
+SQ, BX, BY = 106, 116, 515
 BOARD = SQ * 8
 LIGHT, DARK = (238, 220, 192), (156, 107, 74)
 GOLD, WHITE, MUTED = (242, 193, 78), (248, 246, 240), (200, 203, 216)
@@ -125,21 +126,21 @@ def text_layer(tag, head, sub, accent, source=None):
     d = ImageDraw.Draw(layer)
     tag_font = mont(34, "ExtraBold")
     tw = tag_font.getlength(tag)
-    d.rounded_rectangle([W / 2 - tw / 2 - 30, 150, W / 2 + tw / 2 + 30, 214], 32, fill=GOLD)
-    d.text((W / 2, 182), tag, font=tag_font, fill=(20, 18, 28), anchor="mm")
-    font, lines, size = fit(head, anton, 100, 940, 2)
+    d.rounded_rectangle([W / 2 - tw / 2 - 30, 196, W / 2 + tw / 2 + 30, 260], 32, fill=GOLD)
+    d.text((W / 2, 228), tag, font=tag_font, fill=(20, 18, 28), anchor="mm")
+    font, lines, size = fit(head, anton, 96, 900, 2)
     step = int(size * 1.2)
-    y = 354 - step * (len(lines) - 1) / 2
+    y = 384 - step * (len(lines) - 1) / 2
     for i, line in enumerate(lines):
         colour = GOLD if (accent and i == len(lines) - 1) else WHITE
         d.text((W / 2, y + i * step), line, font=font, fill=colour, anchor="mm")
-    font, lines, size = fit(sub, mont, 46, 900, 3)
+    font, lines, size = fit(sub, mont, 44, 860, 3)
     step = int(size * 1.35)
     for i, line in enumerate(lines):
-        d.text((W / 2, 1462 + i * step), line, font=font, fill=MUTED, anchor="mm")
+        d.text((W / 2, 1448 + i * step), line, font=font, fill=MUTED, anchor="mm")
     if source:
         small = mont(28, "Medium")
-        d.text((W / 2, 1462 + len(lines) * step + 14), source, font=small, fill=(146, 150, 172), anchor="mm")
+        d.text((W / 2, 1448 + len(lines) * step + 14), source, font=small, fill=(146, 150, 172), anchor="mm")
     return layer
 
 
@@ -184,9 +185,9 @@ def compose(board, st, text, anim=None, t=0.0, bar=None):
         img.alpha_composite(over)
     if bar is not None:
         d = ImageDraw.Draw(img)
-        d.rounded_rectangle([BX, 1416, BX + BOARD, 1428], 6, fill=(70, 70, 95))
+        d.rounded_rectangle([BX, 1394, BX + BOARD, 1406], 6, fill=(70, 70, 95))
         if bar > 0.01:
-            d.rounded_rectangle([BX, 1416, BX + max(12, BOARD * bar), 1428], 6, fill=GOLD)
+            d.rounded_rectangle([BX, 1394, BX + max(12, BOARD * bar), 1406], 6, fill=GOLD)
     img.alpha_composite(text)
     return img.convert("RGB")
 

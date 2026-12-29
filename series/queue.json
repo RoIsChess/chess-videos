@@ -5,5 +5,7 @@
   {"date": "2026-12-31", "id": "history_queen", "theme": "history", "file": "videos/2026-12-31-queen-voice.mp4"},
   {"date": "2027-01-01", "id": "puzzle_reti", "theme": "puzzle", "file": "videos/2027-01-01-reti-tartakower-voice.mp4"},
   {"date": "2027-01-02", "id": "champions_lasker", "theme": "champion", "file": "videos/2027-01-02-lasker.mp4"},
-  {"date": "2026-12-29", "time": "18:00", "id": "history_immortal", "theme": "history", "file": "videos/2026-12-29-1800-immortal-game.mp4"}
+  {"date": "2026-12-29", "time": "18:00", "id": "history_immortal", "theme": "history", "file": "videos/2026-12-29-1800-immortal-game.mp4"},
+  {"date": "2026-12-30", "time": "12:00", "id": "puzzle_boden", "theme": "puzzle", "file": "videos/2026-12-30-1200-boden.mp4"},
+  {"date": "2026-12-30", "time": "18:00", "id": "champions_capablanca", "theme": "champion", "file": "videos/2026-12-30-1800-capablanca.mp4"}
 ]
