@@ -303,8 +303,8 @@ EPISODES = [
             {"say": "It's called Boden's mate, after Samuel Boden, who played it in London in eighteen fifty three.",
              "head": "BODEN'S\nMATE", "sound": "chime",
              "sub": "Schulder v Boden, London, 1853.", "hold": 1.0},
-            {"say": "Did you see it? Comment yes or no, and follow for a new puzzle every day.",
-             "head": "DID YOU\nSEE IT?", "sub": "Comment YES or NO. Follow for a daily puzzle.", "hold": 1.0},
+            {"say": "Did you see it? Tell me in the comments, and follow for a new puzzle every day.",
+             "head": "DID YOU\nSEE IT?", "sub": "Tell me in the comments. Follow for a daily puzzle.", "hold": 1.0},
         ],
     },
     {
