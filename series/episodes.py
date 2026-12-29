@@ -12,6 +12,9 @@ RETI = "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4"
 LASKER = ("f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3 b6 Nc3 Bb7 Nf3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7 "
           "Ne5 Nxe5 Bxe5 Qc6 Qe2 a6 Nh5 Nxh5")
 
+IMMORTAL = ("e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 "
+            "h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2")
+
 EPISODES = [
     {
         "id": "puzzle_opera",
@@ -228,6 +231,49 @@ EPISODES = [
              "hold": 3.0},
             {"say": "Follow for champion number three.",
              "head": "NEXT:\nCHAMPION #3", "sub": "Follow for the next world champion.", "hold": 1.8},
+        ],
+    },
+    {
+        "id": "history_immortal",
+        "tag": "CHESS HISTORY",
+        "setup": IMMORTAL,
+        "source": "Sources: Wikipedia, Chess Castles",
+        "steps": [
+            {"say": "White gives up both rooks and the queen, and wins.",
+             "head": "HE GIVES UP\nALMOST EVERYTHING", "accent": True,
+             "sub": "London, 1851. One of chess's most famous games.", "hold": 3.0},
+            {"say": "London, eighteen fifty one. Anderssen against Kieseritzky, in a casual game.",
+             "head": "LONDON\n1851", "sound": "chime",
+             "sub": "Adolf Anderssen has White against Lionel Kieseritzky.", "hold": 3.0},
+            {"say": "Bishop to d six! Both rooks can be taken.",
+             "move": "Bd6", "head": "BOTH ROOKS\nLEFT BEHIND", "sub": "Black can grab either one.",
+             "arrows": [("c5", "g1"), ("b2", "a1")], "hold": 2.6},
+            {"move": "Bxg1", "head": "ONE ROOK\nGONE", "sub": "Bxg1.", "hold": 0.8},
+            {"say": "Pawn to e five shuts out the black queen.",
+             "move": "e5", "head": "THE QUEEN IS\nSHUT OUT", "sub": "She can no longer guard g7.",
+             "dots": ["g7"], "hold": 2.4},
+            {"say": "There goes the second rook.",
+             "move": "Qxa1+", "head": "TWO ROOKS\nGONE", "sub": "Qxa1+, and it is check.", "hold": 1.2},
+            {"say": "Kieseritzky said he resigned here. But this is the famous finish.",
+             "move": "Ke2", "head": "DID IT END\nHERE?", "sub": "By Kieseritzky's own account, he resigned at this point.",
+             "hold": 3.6},
+            {"move": "Na6", "head": "THE FAMOUS\nFINISH", "sub": "Probably shown afterwards, not played.", "hold": 0.8},
+            {"move": "Nxg7+", "hold": 0.6},
+            {"move": "Kd8", "hold": 0.4},
+            {"say": "Mate in two. Can you find it?",
+             "head": "WHITE TO MOVE\nMATE IN 2", "sub": "Pause and find it.", "countdown": True, "hold": 4.5},
+            {"say": "Queen to f six, check!",
+             "move": "Qf6+", "head": "THE QUEEN\nTOO!", "sub": "Qf6+ gives away the last big piece.", "hold": 1.4},
+            {"move": "Nxf6", "hold": 0.6},
+            {"say": "Bishop to e seven. Checkmate!",
+             "move": "Be7#", "head": "CHECKMATE", "sub": "Two knights and a bishop do the job.",
+             "arrows": [("e7", "d8")], "hold": 2.4},
+            {"say": "A bishop, two rooks and a queen, all given away.",
+             "head": "ALL THAT\nGIVEN AWAY", "sound": "chime",
+             "sub": "A bishop, both rooks and the queen.", "hold": 3.0},
+            {"say": "It became known as the Immortal Game. Follow for more chess history.",
+             "head": "THE IMMORTAL\nGAME", "sub": "Ernst Falkbeer gave it the name in 1855. Follow for more.",
+             "hold": 3.0},
         ],
     },
 ]
