@@ -9,6 +9,9 @@ HASTINGS = ("e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O
 
 RETI = "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4"
 
+LASKER = ("f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3 b6 Nc3 Bb7 Nf3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7 "
+          "Ne5 Nxe5 Bxe5 Qc6 Qe2 a6 Nh5 Nxh5")
+
 EPISODES = [
     {
         "id": "puzzle_opera",
@@ -174,6 +177,57 @@ EPISODES = [
              "arrows": [("e1", "e5"), ("f2", "g3"), ("h3", "g4"), ("e6", "g5")], "hold": 4.0},
             {"say": "Did you find it? Follow for a new chess challenge every day.",
              "head": "DID YOU\nFIND IT?", "sub": "Follow for a new chess challenge every day.", "hold": 2.2},
+        ],
+    },
+    {
+        "id": "champions_lasker",
+        "tag": "WORLD CHAMPIONS #2",
+        "setup": LASKER,
+        "source": "Sources: Wikipedia, MacTutor (St Andrews)",
+        "steps": [
+            {"say": "Emanuel Lasker was world champion for twenty seven years. No official champion has reigned longer.",
+             "head": "CHAMPION FOR\n27 YEARS", "accent": True,
+             "sub": "Emanuel Lasker: the longest reign of any official world champion.", "hold": 3.0},
+            {"say": "Amsterdam, eighteen eighty nine. Lasker, aged twenty, has White against Johann Bauer.",
+             "head": "AMSTERDAM\n1889", "sound": "chime",
+             "sub": "Lasker, aged 20, has White against Johann Bauer.", "hold": 3.0},
+            {"say": "White to move. What would you play?",
+             "head": "WHITE TO MOVE\nWHAT WOULD YOU PLAY?", "sub": "Clue: one bishop is not enough.",
+             "countdown": True, "hold": 5},
+            {"say": "Bishop takes h seven, check!",
+             "move": "Bxh7+", "head": "BISHOP\nSACRIFICE!", "sub": "Bxh7+ breaks open the king's cover.",
+             "hold": 1.3},
+            {"move": "Kxh7", "hold": 0.4},
+            {"say": "Queen takes h five, check.",
+             "move": "Qxh5+", "head": "CHECK", "sub": "The queen takes the knight.", "hold": 0.9},
+            {"move": "Kg8", "hold": 0.4},
+            {"say": "And the second bishop goes too!",
+             "move": "Bxg7", "head": "BOTH\nBISHOPS!", "sub": "Bxg7, and both pawns in front of the king are gone.",
+             "hold": 1.6},
+            {"move": "Kxg7", "hold": 0.4},
+            {"move": "Qg4+", "head": "CHECK AGAIN", "sub": "The queen keeps the king busy.", "hold": 0.6},
+            {"move": "Kh7", "hold": 0.4},
+            {"say": "Now the rook swings in.",
+             "move": "Rf3", "head": "HERE COMES\nTHE ROOK", "sub": "Rf3, heading for the h-file.",
+             "arrows": [("f3", "h3")], "hold": 1.4},
+            {"move": "e5", "hold": 0.3},
+            {"move": "Rh3+", "head": "CHECK", "sub": "The rook arrives on the h-file.", "hold": 0.6},
+            {"say": "Black's queen blocks, and the rook takes it.",
+             "move": "Qh6", "head": "THE QUEEN\nBLOCKS", "sub": "And the rook takes her.", "hold": 0.6},
+            {"move": "Rxh6+", "head": "THE QUEEN\nIS GONE", "hold": 0.6},
+            {"move": "Kxh6", "hold": 0.4},
+            {"say": "Then the point. Queen to d seven attacks both bishops.",
+             "move": "Qd7", "head": "BOTH BISHOPS\nATTACKED", "sub": "Qd7 hits the bishops on b7 and e7.",
+             "arrows": [("d7", "b7"), ("d7", "e7")], "hold": 2.4},
+            {"move": "Bf6", "hold": 0.4},
+            {"say": "One falls, and Lasker went on to win.",
+             "move": "Qxb7", "head": "LASKER WINS", "sub": "White won the game in 38 moves.",
+             "sound": "chime", "hold": 1.8},
+            {"say": "He took the title from Steinitz in eighteen ninety four, and lost it to Capablanca in nineteen twenty one.",
+             "head": "CHAMPION\n1894 TO 1921", "sub": "From Steinitz to Capablanca. Lasker was a mathematician too.",
+             "hold": 3.0},
+            {"say": "Follow for champion number three.",
+             "head": "NEXT:\nCHAMPION #3", "sub": "Follow for the next world champion.", "hold": 1.8},
         ],
     },
 ]
