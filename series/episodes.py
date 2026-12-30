@@ -21,6 +21,12 @@ BODEN = ("e4 e5 Nf3 d6 c3 f5 Bc4 Nf6 d4 fxe4 dxe5 exf3 exf6 Qxf6 gxf3 Nc6 f4 Bd7
 BERNSTEIN = ("d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bg5 O-O e3 Nbd7 Rc1 b6 cxd5 exd5 Qa4 Bb7 Ba6 Bxa6 Qxa6 c5 "
              "Bxf6 Nxf6 dxc5 bxc5 O-O Qb6 Qe2 c4 Rfd1 Rfd8 Nd4 Bb4 b3 Rac8 bxc4 dxc4 Rc2 Bxc3 Rxc3 Nd5 Rc2 c3")
 
+CARLSEN_2016 = ("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 f3 e5 Nb3 Be7 c4 a5 Be3 a4 Nc1 O-O Nc3 Qa5 Qd2 Na6 Be2 Nc5 "
+                "O-O Bd7 Rb1 Rfc8 b4 axb3 axb3 Qd8 Nd3 Ne6 Nb4 Bc6 Rfd1 h5 Bf1 h4 Qf2 Nd7 g3 Ra3 Bh3 Rca8 Nc2 "
+                "R3a6 Nb4 Ra5 Nc2 b6 Rd2 Qc7 Rbd1 Bf8 gxh4 Nf4 Bxf4 exf4 Bxd7 Qxd7 Nb4 Ra3 Nxc6 Qxc6 Nb5 Rxb3 "
+                "Nd4 Qxc4 Nxb3 Qxb3 Qe2 Be7 Kg2 Qe6 h5 Ra3 Rd3 Ra2 R3d2 Ra3 Rd3 Ra7 Rd5 Rc7 Qd2 Qf6 Rf5 Qh4 "
+                "Rc1 Ra7 Qxf4 Ra2+ Kh1 Qf2 Rc8+ Kh7")
+
 EPISODES = [
     {
         "id": "puzzle_opera",
@@ -360,6 +366,37 @@ EPISODES = [
              "head": "CHAMPION\n1921 TO 1927", "sub": "Then Alexander Alekhine took the crown.", "hold": 2.6},
             {"say": "Did you find queen to b two? Tell me in the comments, and follow for champion number four.",
              "head": "DID YOU\nFIND IT?", "sub": "Tell me in the comments. Follow for champion #4.", "hold": 1.6},
+        ],
+    },
+    {
+        "id": "puzzle_carlsen_qh6",
+        "tag": "DAILY CHESS PUZZLE",
+        "mate_in": 2,
+        "setup": CARLSEN_2016,
+        "source": "Sources: Wikipedia, AA-Chess",
+        "steps": [
+            {"say": "This move sealed a world title.",
+             "head": "IT SEALED THE\nWORLD TITLE", "accent": True,
+             "sub": "New York, 2016. Magnus Carlsen has White against Sergey Karjakin.", "hold": 2.2},
+            {"say": "White to move, mate in two. Careful, Black is threatening mate too.",
+             "head": "WHITE TO MOVE\nMATE IN 2", "sub": "Black is threatening mate as well.",
+             "dots": ["g2", "f1", "e1"], "hold": 3.0},
+            {"head": "CAN YOU\nFIND IT?", "sub": "Pause now if you need to.", "countdown": True, "hold": 4.5},
+            {"say": "Queen to h six, check!",
+             "move": "Qh6+", "head": "QUEEN\nSACRIFICE!", "sub": "Black can take her two ways.", "hold": 1.4},
+            {"say": "If the pawn takes, rook takes f seven is mate.",
+             "head": "PAWN TAKES?", "sub": "gxh6 runs into Rxf7, checkmate.",
+             "arrows": [("g7", "h6"), ("f5", "f7")], "hold": 2.6},
+            {"say": "And if the king takes,",
+             "move": "Kxh6", "head": "KING TAKES?", "sub": "Now watch the other rook.", "hold": 0.6},
+            {"say": "rook to h eight is mate.",
+             "move": "Rh8#", "head": "CHECKMATE", "sub": "Karjakin resigned after the queen move.",
+             "arrows": [("h8", "h6")], "hold": 2.0},
+            {"say": "Carlsen kept his title on the day he turned twenty six.",
+             "head": "ON HIS 26TH\nBIRTHDAY", "sound": "chime",
+             "sub": "30 November 2016.", "hold": 2.4},
+            {"say": "Which move did you look at first? Tell me in the comments, and follow for a new puzzle every day.",
+             "head": "YOUR FIRST\nIDEA?", "sub": "Tell me in the comments. Follow for a daily puzzle.", "hold": 1.0},
         ],
     },
 ]
