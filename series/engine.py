@@ -339,17 +339,17 @@ def voice_track(events, seconds, path):
 def soundtrack(events, seconds, path):
     rng = np.random.default_rng(7)
     mix = np.zeros(int(RATE * seconds) + RATE)
-    chords = [(110.0, 164.8, 220.0, 261.6), (87.3, 130.8, 174.6, 220.0),
-              (98.0, 146.8, 196.0, 246.9), (82.4, 123.5, 164.8, 196.0)]
-    span, at = 6.0, 0
-    while at * span < seconds:
-        t = np.arange(int(RATE * span)) / RATE
-        env = np.sin(np.pi * t / span) ** 0.6
-        pad = sum(np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 1.004 * t) for f in chords[at % 4])
-        start = int(at * span * RATE)
-        end = min(mix.size, start + t.size)
-        mix[start:end] += (0.009 * env * pad)[: end - start]
-        at += 1
+    import music, voice
+    bed = music.prelude(seconds)
+    duck = np.ones(bed.size)
+    for when, kind in events:
+        if isinstance(kind, tuple):
+            a = int(when * RATE)
+            b = a + int(voice.speak(kind[1]).size / voice.RATE * RATE)
+            duck[a:b] = 0.5
+    ramp = int(RATE * 0.25)
+    duck = np.convolve(np.pad(duck, ramp, "edge"), np.ones(ramp) / ramp, "same")[ramp:-ramp]
+    mix[: bed.size] += 0.17 * bed * duck
     for when, kind in events:
         if isinstance(kind, tuple):
             continue

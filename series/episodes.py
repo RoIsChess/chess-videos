@@ -568,3 +568,29 @@ EPISODES = [
         ],
     },
 ]
+
+
+# Style model: the friendly talking style the user chose on 30 Dec 2026 (a test, never posted).
+_warm = next(e for e in EPISODES if e["id"] == "puzzle_boden")
+EPISODES.append({
+    **_warm,
+    "id": "puzzle_boden_warm",
+    "steps": [
+        {"say": "Okay, look at this one. You have the black pieces, and you can win in just two moves!",
+         "head": "YOU HAVE BLACK\nCAN YOU WIN?", "accent": True,
+         "sub": "Mate in 2. Take a good look.", "hold": 2.0},
+        {"say": "Which piece would you move? Here's a little hint: both of your bishops want to help.",
+         "head": "YOUR TURN", "sub": "Hint: it takes both bishops.", "countdown": True, "hold": 4.0},
+        {"say": "Got your answer? Now watch. Your queen gives herself up!",
+         "move": "Qxc3+", "head": "GOODBYE,\nQUEEN!", "sub": "Qxc3+ and White has one legal reply.", "hold": 1.2},
+        {"say": "White has to take her.",
+         "move": "bxc3", "head": "WHITE MUST\nTAKE HER", "hold": 0.9},
+        {"say": "And then the bishop slides to A-three. Checkmate! Isn't that beautiful?",
+         "move": "Ba3#", "head": "CHECKMATE!", "sub": "Two bishops on crossing lines.",
+         "arrows": [("a3", "c1"), ("f5", "c2")], "hold": 2.0},
+        {"say": "It's called Boden's mate. Samuel Boden played it in London, way back in eighteen fifty three.",
+         "head": "BODEN'S\nMATE", "sound": "chime", "sub": "Schulder v Boden, London, 1853.", "hold": 0.8},
+        {"say": "So, did you spot the queen move? Be honest! Tell me in the comments, and follow for the next puzzle.",
+         "head": "DID YOU\nSPOT IT?", "sub": "Be honest! Tell me in the comments.", "hold": 1.0},
+    ],
+})

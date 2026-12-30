@@ -15,6 +15,6 @@ def _model():
 
 @functools.lru_cache(maxsize=None)
 def speak(text):
-    audio, rate = _model().create(text, voice=VOICE, speed=1.03, lang=LANG)
+    audio, rate = _model().create(text, voice=VOICE, speed=1.0, lang=LANG)
     assert rate == RATE, rate
     return audio
