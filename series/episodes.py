@@ -29,6 +29,9 @@ CARLSEN_2016 = ("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 f3 e5 Nb3 Be7 c4 a5 Be3 a4 Nc1 O-
 
 CENTURY = "Nf3 Nf6 c4 g6 Nc3 Bg7 d4 O-O Bf4 d5 Qb3 dxc4 Qxc4 c6 e4 Nbd7 Rd1 Nb6 Qc5 Bg4 Bg5"
 
+POLISH = ("d4 f5 c4 Nf6 Nc3 e6 Nf3 d5 e3 c6 Bd3 Bd6 O-O O-O Ne2 Nbd7 Ng5 Bxh2+ Kh1 Ng4 f4 Qe8 g3 Qh5 Kg2 Bg1 "
+          "Nxg1 Qh2+ Kf3 e5 dxe5 Ndxe5+ fxe5 Nxe5+ Kf4 Ng6+ Kf3 f4 exf4 Bg4+ Kxg4")
+
 EPISODES = [
     {
         "id": "puzzle_opera",
@@ -473,6 +476,33 @@ EPISODES = [
             {"say": "Your boldest move ever? Tell me, and follow for more chess history.",
              "head": "YOUR BOLDEST\nMOVE?", "sub": "Tell me in the comments. Follow for more chess history.",
              "hold": 0.8},
+        ],
+    },
+    {
+        "id": "puzzle_polish_immortal",
+        "tag": "DAILY CHESS PUZZLE",
+        "mate_in": 2,
+        "setup": POLISH,
+        "source": "Sources: Wikipedia, Cavacopedia",
+        "steps": [
+            {"say": "Black has already given away three pieces.",
+             "head": "THREE PIECES\nALREADY GONE", "accent": True,
+             "sub": "Warsaw. A young Miguel Najdorf has Black.", "hold": 2.0},
+            {"say": "Black to move, mate in two. Can you find it?",
+             "head": "BLACK TO MOVE\nMATE IN 2", "sub": "The white king has been dragged up the board.", "hold": 2.0},
+            {"say": "Clue: a pawn gets the last word.",
+             "head": "FIND IT", "sub": "Clue: a pawn gets the last word.", "countdown": True, "hold": 4.5},
+            {"say": "Knight to e five, check! The fourth piece goes too.",
+             "move": "Ne5+", "head": "THE FOURTH\nPIECE!", "sub": "White has only one legal move.", "hold": 1.6},
+            {"move": "fxe5", "head": "WHITE MUST\nTAKE IT", "hold": 0.8},
+            {"say": "Pawn to h five. Checkmate!",
+             "move": "h5#", "head": "CHECKMATE", "sub": "The pawn gives the check. The queen guards the h file.",
+             "arrows": [("h5", "g4"), ("h2", "h4")], "hold": 2.6},
+            {"say": "This game is called the Polish Immortal. Both bishops and both knights were sacrificed.",
+             "head": "THE POLISH\nIMMORTAL", "sound": "chime",
+             "sub": "Najdorf later gave his name to a famous opening.", "hold": 3.0},
+            {"say": "What is your favourite checkmate from your own games? Tell me in the comments, and follow for a new puzzle every day.",
+             "head": "YOUR BEST\nCHECKMATE?", "sub": "Tell me in the comments. Follow for a daily puzzle.", "hold": 1.0},
         ],
     },
 ]
