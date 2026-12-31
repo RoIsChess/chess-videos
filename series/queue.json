@@ -11,5 +11,6 @@
   {"date": "2026-12-31", "time": "12:00", "id": "puzzle_carlsen_qh6", "theme": "puzzle", "file": "videos/2026-12-31-1200-carlsen-queen.mp4"},
   {"date": "2026-12-31", "time": "18:00", "id": "history_game_of_century", "theme": "history", "file": "videos/2026-12-31-1800-game-of-the-century.mp4"},
   {"date": "2027-01-01", "time": "12:00", "id": "puzzle_polish_immortal", "theme": "puzzle", "file": "videos/2027-01-01-1200-polish-immortal.mp4"},
-  {"date": "2027-01-01", "time": "18:00", "id": "champions_alekhine", "theme": "champion", "file": "videos/2027-01-01-1800-alekhine.mp4"}
+  {"date": "2027-01-01", "time": "18:00", "id": "champions_alekhine", "theme": "champion", "file": "videos/2027-01-01-1800-alekhine.mp4"},
+  {"date": "2027-01-02", "time": "12:00", "id": "puzzle_keres_six", "theme": "puzzle", "file": "videos/2027-01-02-1200-keres-six-moves.mp4"}
 ]
