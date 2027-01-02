@@ -15,5 +15,6 @@
   {"date": "2027-01-02", "time": "12:00", "id": "puzzle_keres_six", "theme": "puzzle", "file": "videos/2027-01-02-1200-keres-six-moves.mp4"},
   {"date": "2027-01-02", "time": "18:00", "id": "history_turk", "theme": "history", "file": "videos/2027-01-02-1800-napoleon-turk.mp4"},
   {"date": "2027-01-03", "time": "12:00", "id": "puzzle_kramnik_mate", "theme": "puzzle", "file": "videos/2027-01-03-1200-kramnik-mate.mp4"},
-  {"date": "2027-01-03", "time": "18:00", "id": "champions_euwe", "theme": "champion", "file": "videos/2027-01-03-1800-euwe.mp4"}
+  {"date": "2027-01-03", "time": "18:00", "id": "champions_euwe", "theme": "champion", "file": "videos/2027-01-03-1800-euwe.mp4"},
+  {"date": "2027-01-04", "time": "12:00", "id": "puzzle_two_rooks", "theme": "puzzle", "file": "videos/2027-01-04-1200-two-rooks.mp4"}
 ]

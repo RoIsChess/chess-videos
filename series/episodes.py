@@ -42,6 +42,13 @@ KRAMNIK = ("d4 d5 c4 dxc4 e4 b5 a4 c6 Nc3 b4 Na2 Nf6 e5 Nd5 Bxc4 e6 Nf3 a5 Bg5 Q
 
 ZANDVOORT = "d4 e6 c4 f5 g3 Bb4+ Bd2 Be7 Bg2 Nf6 Nc3 O-O Nf3 Ne4 O-O b6 Qc2 Bb7 Ne5 Nxc3 Bxc3 Bxg2 Kxg2 Qc8"
 
+HAVANA = ("e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 Be2 g6 d4 Bg7 O-O d6 Nc3 O-O Ne1 dxe5 Bxh5 gxh5 dxe5 Qxd1 Nxd1 Nc6 "
+          "Bxf4 Bf5 Ne3 Be4 Nf3 Rfe8 Ng5 Bg6 Nd5 Bxe5 Nxc7 Bxc7 Bxc7 Rac8 Bg3 Nd4 c3 Ne2+ Kf2 h4 Bd6 Nd4 "
+          "cxd4 Rc2+ Kg1 Ree2 Rae1 Rxg2+ Kh1 Kg7 Re8 f5 Ne6+ Kf6 Re7 Rge2 d5 Rcd2 Bb4")
+
+BRESLAU = ("d4 e6 e4 d5 Nc3 c5 Nf3 Nc6 exd5 exd5 Be2 Nf6 O-O Be7 Bg5 O-O dxc5 Be6 Nd4 Bxc5 Nxe6 fxe6 "
+           "Bg4 Qd6 Bh3 Rae8 Qd2 Bb4 Bxf6 Rxf6 Rad1 Qc5 Qe2 Bxc3 bxc3 Qxc3")
+
 EPISODES = [
     {
         "id": "puzzle_opera",
@@ -787,6 +794,89 @@ EPISODES = [
              "sub": "15½ to 14½. Alekhine won the title back in 1937.", "hold": 1.0},
             {"say": "Which piece would you hate to give up? Tell me, and follow for champion number six.",
              "head": "HARDEST PIECE\nTO GIVE UP?", "sub": "Tell me in the comments. Follow for champion #6.", "hold": 0.6},
+        ],
+    },
+    {
+        "id": "puzzle_two_rooks",
+        "tag": "DAILY CHESS PUZZLE",
+        "mate_in": 2,
+        "setup": HAVANA,
+        "source": "Sources: Wikipedia, Chessfolio",
+        "steps": [
+            {"say": "Two rooks. Two moves. Can you mate?",
+             "head": "TWO ROOKS\nMATE IN 2", "accent": True,
+             "sub": "Black to move. White's last move is marked.", "hold": 1.0},
+            {"say": "Right, you've got the black pieces. Here's your hint: start with a check.",
+             "head": "YOUR TURN", "sub": "Hint: start with a check.", "countdown": True, "hold": 4.5},
+            {"say": "Got it? Rook takes h two. Check!",
+             "move": "Rxh2+", "head": "CHECK!", "sub": "Rxh2+, and the king has one square.", "hold": 0.8},
+            {"move": "Kg1", "head": "ONLY ONE\nSQUARE", "hold": 0.6},
+            {"say": "Now the other rook slides over to g two. Checkmate!",
+             "move": "Rdg2#", "head": "CHECKMATE!", "sub": "The two rooks work as a team.", "hold": 1.2},
+            {"say": "This really happened, in Havana in eighteen ninety two, in the last game of a world title match.",
+             "head": "HAVANA\n1892", "sound": "chime",
+             "sub": "Chigorin v Steinitz, World Championship, game 23.", "hold": 0.6},
+            {"say": "Chigorin was a piece up. Then he moved the bishop that guarded h two, and Steinitz kept his title.",
+             "head": "ONE BISHOP\nMOVE", "sub": "His bishop left d6, and h2 was lost.",
+             "dots": ["d6", "e5", "f4", "g3"], "hold": 0.8},
+            {"say": "Ever thrown away a winning game? Tell me how, and follow for the next puzzle.",
+             "head": "EVER THROWN\nA WIN AWAY?", "sub": "Tell me in the comments. Follow for the next puzzle.",
+             "hold": 0.6},
+        ],
+    },
+    {
+        "id": "history_gold_coins",
+        "tag": "CHESS HISTORY",
+        "setup": BRESLAU,
+        "source": "Sources: Wikipedia, Edward Winter (ChessBase)",
+        "steps": [
+            {"say": "Legend says this move rained gold.",
+             "head": "THE MOVE THAT\nRAINED GOLD?", "accent": True,
+             "sub": "Would you have found it?", "hold": 1.4},
+            {"say": "Breslau, nineteen twelve. Frank Marshall held the American title for twenty seven years. "
+                    "Here he has Black against Stepan Levitsky.",
+             "head": "BRESLAU\n1912", "sound": "chime",
+             "sub": "Levitsky (White) v Marshall (Black).", "hold": 1.4},
+            {"say": "White grabs a pawn, and Marshall's knight jumps into the middle.",
+             "move": "Rxd5", "head": "WHITE GRABS\nA PAWN", "sub": "The position is sharp.", "hold": 1.2},
+            {"move": "Nd4", "head": "THE KNIGHT\nJUMPS IN", "sub": "Remember this knight.", "hold": 1.2},
+            {"say": "Then the white queen goes hunting, and Black's rooks swing into action.",
+             "move": "Qh5", "head": "BOTH SIDES\nATTACK", "sub": "Both kings need watching.", "hold": 0.7},
+            {"move": "Ref8", "hold": 0.7},
+            {"move": "Re5", "hold": 0.7},
+            {"say": "This rook now hits the queen, so she slips aside.",
+             "move": "Rh6", "head": "THE QUEEN\nIS HIT", "sub": "The rook on h6 attacks her.", "hold": 1.6},
+            {"move": "Qg5", "hold": 0.8},
+            {"say": "And now a black rook crashes into h three, taking the bishop!",
+             "move": "Rxh3", "head": "ROOK TAKES\nH3!", "sub": "Black takes the bishop.", "hold": 1.4},
+            {"say": "White hits Marshall's queen with a rook. Surely she has to run?",
+             "move": "Rc5", "head": "YOUR QUEEN\nIS ATTACKED", "sub": "The rook on c5 is looking at her.",
+             "arrows": [("c5", "c3")], "hold": 1.0},
+            {"say": "What he did next is the move that, so the story goes, made people throw gold.",
+             "head": "THE GOLD\nMOVE", "sub": "Take a good look at the board.", "hold": 0.8},
+            {"say": "Black to move. What would you play? Here's a hint: don't run.",
+             "head": "BLACK TO MOVE\nWHAT WOULD YOU PLAY?", "sub": "Hint: don't run away.",
+             "countdown": True, "hold": 5.0},
+            {"say": "Got your move? Watch this. Queen to g three!",
+             "move": "Qg3", "head": "QUEEN TO\nG3!!", "sub": "Right in front of White's king.", "hold": 0.8},
+            {"say": "She threatens mate, and White can take her three ways.",
+             "head": "THREE WAYS\nTO TAKE HER", "sub": "With the h pawn, the f pawn or the queen.",
+             "arrows": [("h2", "g3"), ("f2", "g3"), ("g5", "g3")], "hold": 0.6},
+            {"say": "Take with the h pawn, and the knight mates on e two.",
+             "head": "H PAWN TAKES?\nMATE", "sub": "hxg3 Ne2#. The h file opens for the rook.",
+             "arrows": [("h2", "g3"), ("d4", "e2")], "hold": 0.8},
+            {"say": "Take with the f pawn? Knight check, then the other rook mates on f one.",
+             "head": "F PAWN TAKES?\nMATE", "sub": "fxg3 Ne2+ Kh1 Rxf1#.",
+             "arrows": [("f2", "g3"), ("d4", "e2"), ("f8", "f1")], "hold": 0.8},
+            {"say": "Take with the queen, and the knight forks it. Black stays a piece up.",
+             "head": "QUEEN TAKES?\nFORK", "sub": "Qxg3 Ne2+ wins the queen back.",
+             "arrows": [("g5", "g3"), ("d4", "e2"), ("e2", "g1"), ("e2", "g3")], "hold": 0.8},
+            {"say": "White resigned. Marshall said the gold was real. His wife reportedly said it wasn't.",
+             "head": "TRUE STORY\nOR MYTH?", "sound": "chime",
+             "sub": "Others say people were just paying off bets.", "hold": 0.8},
+            {"say": "What do you think happened? Tell me, and follow for more chess history.",
+             "head": "WHAT REALLY\nHAPPENED?", "sub": "Tell me in the comments. Follow for more chess history.",
+             "hold": 0.6},
         ],
     },
 ]
